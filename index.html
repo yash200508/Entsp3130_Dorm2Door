@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyState – Iowa State University</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --red-d: #9B0D23;
+  --gold: #F1BE48;
+  --bg: #1A1A1A;
+  --bg2: #242424;
+  --bg3: #2E2E2E;
+  --bg4: #383838;
+  --sep: rgba(255,255,255,0.08);
+  --txt: #FFFFFF;
+  --txt2: rgba(255,255,255,0.75);
+  --txt3: rgba(255,255,255,0.45);
+  --sidebar-w: 220px;
+  --green: #4CD964;
+  --blue: #5AC8FA;
+  --orange: #FF9500;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:'Roboto',sans-serif;
+  background:linear-gradient(135deg,#0d0d0d 0%,#1a0a0f 100%);
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;
+}
+
+/* ===== PHONE FRAME ===== */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.phone-hint{color:rgba(255,255,255,0.3);font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;}
+.phone{
+  width:375px;height:812px;
+  background:#111;border-radius:50px;padding:10px;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 40px 100px rgba(0,0,0,0.8),inset 0 0 0 1px rgba(255,255,255,0.04);
+  position:relative;
+}
+.phone::before{content:'';position:absolute;left:-3px;top:140px;width:3px;height:36px;background:#2A2A2A;border-radius:2px 0 0 2px;box-shadow:0 54px 0 #2A2A2A,0 100px 0 #2A2A2A;}
+.phone::after{content:'';position:absolute;right:-3px;top:170px;width:3px;height:72px;background:#2A2A2A;border-radius:0 2px 2px 0;}
+.phone-screen{
+  width:100%;height:100%;
+  background:var(--bg);border-radius:42px;
+  overflow:hidden;position:relative;
+}
+
+/* Dynamic island */
+.di{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:16px;z-index:300;}
+
+/* Status bar */
+.sbar{
+  position:absolute;top:0;left:0;right:0;height:50px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 22px 6px;z-index:200;
+  background:transparent;
+}
+.sbar-time{font-size:0.82rem;font-weight:700;color:var(--txt);}
+.sbar-icons{display:flex;align-items:center;gap:4px;font-size:0.7rem;color:var(--txt);font-weight:600;}
+
+/* ===== SCREENS ===== */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);overflow:hidden;}
+.screen.active{display:flex;}
+.screen.slide-in{animation:sIn .28s cubic-bezier(.32,.72,0,1) both;}
+.screen.slide-back{animation:sBack .28s cubic-bezier(.32,.72,0,1) both;}
+@keyframes sIn{from{transform:translateX(100%);}to{transform:translateX(0);}}
+@keyframes sBack{from{transform:translateX(-30%);}to{transform:translateX(0);}}
+
+/* ===== SPLASH ===== */
+#s-splash{background:#C8102E;align-items:center;justify-content:flex-end;padding-bottom:60px;}
+.splash-skyline{
+  position:absolute;bottom:80px;left:0;right:0;height:120px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 120'%3E%3Crect x='0' y='60' width='375' height='60' fill='%23a00d25'/%3E%3Crect x='10' y='50' width='18' height='70' fill='%23a00d25'/%3E%3Crect x='32' y='40' width='14' height='80' fill='%23a00d25'/%3E%3Crect x='50' y='55' width='20' height='65' fill='%23a00d25'/%3E%3Crect x='74' y='30' width='12' height='90' fill='%23a00d25'/%3E%3Crect x='90' y='45' width='8' height='75' fill='%23a00d25'/%3E%3Crect x='102' y='20' width='22' height='100' fill='%23a00d25'/%3E%3Crect x='128' y='50' width='16' height='70' fill='%23a00d25'/%3E%3Crect x='148' y='35' width='10' height='85' fill='%23a00d25'/%3E%3Crect x='162' y='45' width='24' height='75' fill='%23a00d25'/%3E%3Crect x='190' y='25' width='18' height='95' fill='%23a00d25'/%3E%3Crect x='212' y='50' width='14' height='70' fill='%23a00d25'/%3E%3Crect x='230' y='40' width='20' height='80' fill='%23a00d25'/%3E%3Crect x='254' y='55' width='12' height='65' fill='%23a00d25'/%3E%3Crect x='270' y='30' width='16' height='90' fill='%23a00d25'/%3E%3Crect x='290' y='48' width='22' height='72' fill='%23a00d25'/%3E%3Crect x='316' y='38' width='14' height='82' fill='%23a00d25'/%3E%3Crect x='334' y='52' width='18' height='68' fill='%23a00d25'/%3E%3Crect x='356' y='44' width='12' height='76' fill='%23a00d25'/%3E%3C/svg%3E") no-repeat bottom;
+  background-size:cover;
+}
+.splash-text{text-align:center;color:white;z-index:10;}
+.splash-text p{font-size:1rem;opacity:0.85;font-weight:300;margin-bottom:4px;}
+.splash-text h1{font-size:1.6rem;font-weight:700;}<br>.splash-text h1 span{font-weight:300;}
+.splash-dots{display:flex;gap:6px;justify-content:center;margin-top:16px;}
+.splash-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.3);}
+.splash-dot.active{background:white;width:18px;border-radius:3px;}
+.splash-next{
+  position:absolute;bottom:32px;right:28px;
+  color:white;font-size:0.85rem;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+}
+
+/* ===== TOP BAR (shared) ===== */
+.topbar{
+  height:50px;margin-top:50px;
+  display:flex;align-items:center;padding:0 14px;gap:10px;
+  background:var(--bg2);border-bottom:1px solid var(--sep);
+  flex-shrink:0;position:relative;z-index:100;
+}
+.topbar-menu{font-size:1.2rem;cursor:pointer;color:var(--txt);}
+.topbar-search{
+  flex:1;background:rgba(255,255,255,0.08);border-radius:8px;
+  padding:7px 12px;color:var(--txt3);font-size:0.82rem;
+  display:flex;align-items:center;gap:6px;cursor:pointer;
+}
+.topbar-icon{font-size:1.1rem;cursor:pointer;color:var(--txt2);}
+.topbar-title{flex:1;text-align:center;font-size:0.95rem;font-weight:700;color:var(--txt);}
+.topbar-back{color:var(--red);font-size:0.9rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:2px;}
+
+/* ===== SIDEBAR ===== */
+.sidebar-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.6);z-index:400;
+  display:none;
+}
+.sidebar-overlay.open{display:block;}
+.sidebar{
+  position:absolute;left:0;top:0;bottom:0;width:var(--sidebar-w);
+  background:var(--bg2);z-index:401;
+  transform:translateX(-100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;padding-top:50px;
+}
+.sidebar.open{transform:translateX(0);}
+.sidebar-header{
+  padding:14px 16px;background:var(--red);
+  display:flex;align-items:center;gap:10px;
+}
+.sidebar-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:white;}
+.sidebar-user{color:white;}
+.sidebar-user strong{display:block;font-size:0.85rem;font-weight:700;}
+.sidebar-user span{font-size:0.7rem;opacity:0.75;}
+.sidebar-items{flex:1;overflow-y:auto;padding:6px 0;}
+.sidebar-items::-webkit-scrollbar{display:none;}
+.sidebar-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 18px;cursor:pointer;transition:background .15s;
+  color:var(--txt2);font-size:0.88rem;
+}
+.sidebar-item:hover,.sidebar-item.active{background:rgba(255,255,255,0.06);color:var(--txt);}
+.sidebar-item.active{border-left:3px solid var(--red);padding-left:15px;}
+.sidebar-item .si-icon{font-size:1.1rem;width:22px;text-align:center;}
+.sidebar-item .si-label{font-size:0.85rem;}
+
+/* ===== CYRIDE BOTTOM BAR ===== */
+.cyride-bar{
+  background:var(--bg2);border-top:1px solid var(--sep);
+  padding:8px 12px 6px;flex-shrink:0;cursor:pointer;
+  transition:background .15s;
+}
+.cyride-bar:hover{background:var(--bg3);}
+.cyride-bar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.cyride-label{font-size:0.65rem;color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;}
+.cyride-stop{font-size:0.72rem;color:var(--txt2);display:flex;align-items:center;gap:4px;}
+.cyride-routes{display:flex;gap:6px;flex-wrap:wrap;}
+.route-chip{
+  display:flex;align-items:center;gap:4px;
+  border-radius:4px;padding:3px 7px;
+  font-size:0.65rem;font-weight:700;color:white;
+}
+.route-chip .rc-num{font-size:0.72rem;font-weight:800;}
+.route-chip .rc-time{opacity:0.85;}
+
+/* ===== SCROLLBODY ===== */
+.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.sbody::-webkit-scrollbar{display:none;}
+
+/* ===== DASHBOARD ===== */
+.weather-card{
+  background:linear-gradient(160deg,#1f2937,#111827);
+  margin:10px;border-radius:12px;padding:14px 16px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.weather-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;}
+.weather-date{font-size:0.72rem;color:var(--txt3);}
+.weather-main{display:flex;align-items:center;gap:8px;}
+.weather-temp{font-size:2.6rem;font-weight:300;color:white;line-height:1;}
+.weather-hi-lo{font-size:0.75rem;color:var(--txt3);margin-top:4px;}
+.weather-icon{font-size:2rem;}
+.weather-details{display:flex;gap:14px;margin-top:8px;}
+.wd-item{display:flex;flex-direction:column;gap:1px;}
+.wd-label{font-size:0.62rem;color:var(--txt3);}
+.wd-val{font-size:0.78rem;color:var(--txt2);font-weight:500;}
+.weather-forecast{display:flex;gap:0;margin-top:10px;border-top:1px solid rgba(255,255,255,0.07);padding-top:10px;}
+.wf-day{flex:1;text-align:center;}
+.wf-day .wfd-label{font-size:0.62rem;color:var(--txt3);}
+.wf-day .wfd-icon{font-size:1rem;margin:3px 0;}
+.wf-day .wfd-temp{font-size:0.75rem;color:var(--txt2);font-weight:500;}
+
+/* Dashboard section */
+.dash-section{margin:0 10px 10px;}
+.dash-section-title{font-size:0.65rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;padding:0 2px;}
+.dash-card{background:var(--bg2);border-radius:10px;overflow:hidden;border:1px solid var(--sep);}
+.dash-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-bottom:1px solid var(--sep);
+  cursor:pointer;transition:background .15s;
+}
+.dash-row:last-child{border-bottom:none;}
+.dash-row:active{background:rgba(255,255,255,0.04);}
+.dash-row-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.dash-row-text{flex:1;}
+.dash-row-text strong{display:block;font-size:0.85rem;font-weight:500;color:var(--txt);}
+.dash-row-text span{font-size:0.72rem;color:var(--txt3);}
+.dash-row-right{font-size:0.75rem;color:var(--txt3);}
+
+/* D2D DASHBOARD CARD */
+.d2d-dash-card{
+  margin:10px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,#1a0f14,#2d1520);
+  border:1px solid rgba(200,16,46,0.3);cursor:pointer;
+  transition:all .15s;
+}
+.d2d-dash-card:active{transform:scale(0.98);}
+.d2d-dc-header{
+  background:var(--red);padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.d2d-dc-header span{font-size:0.72rem;font-weight:700;color:white;text-transform:uppercase;letter-spacing:1px;}
+.d2d-dc-new{background:var(--gold);color:#1a1a1a;font-size:0.58rem;font-weight:800;padding:2px 6px;border-radius:3px;letter-spacing:0.5px;}
+.d2d-dc-body{padding:12px 14px;}
+.d2d-dc-body h3{color:white;font-size:1rem;font-weight:700;margin-bottom:4px;}
+.d2d-dc-body p{color:rgba(255,255,255,0.55);font-size:0.78rem;line-height:1.4;margin-bottom:10px;}
+.d2d-dc-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.d2d-pill{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);font-size:0.62rem;padding:3px 8px;border-radius:3px;}
+.d2d-dc-btn{background:var(--red);color:white;border:none;border-radius:6px;padding:8px 16px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:'Roboto',sans-serif;}
+
+/* ===== D2D MAIN SCREEN ===== */
+.d2d-header-bar{
+  height:50px;margin-top:50px;
+  background:var(--red);display:flex;align-items:center;padding:0 14px;gap:10px;
+  flex-shrink:0;
+}
+.d2d-hb-back{color:rgba(255,255,255,0.8);cursor:pointer;font-size:0.9rem;display:flex;align-items:center;gap:3px;}
+.d2d-hb-title{flex:1;text-align:center;font-size:0.95rem;font-weight:700;color:white;}
+.d2d-hb-icon{color:rgba(255,255,255,0.8);font-size:1rem;}
+
+.d2d-hero{
+  background:linear-gradient(135deg,#0d0813,#1f0a12);
+  padding:16px;margin:10px;border-radius:12px;
+  border:1px solid rgba(200,16,46,0.25);
+}
+.d2d-hero h2{color:white;font-size:1.2rem;font-weight:700;margin-bottom:4px;}
+.d2d-hero h2 em{color:var(--gold);font-style:normal;}
+.d2d-hero p{color:rgba(255,255,255,0.5);font-size:0.78rem;margin-bottom:12px;line-height:1.5;}
+.d2d-hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.d2d-hbtn{padding:10px;border-radius:8px;font-family:'Roboto',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;text-align:center;border:none;transition:all .15s;}
+.d2d-hbtn:active{transform:scale(0.96);}
+.d2d-hbtn.p{background:var(--red);color:white;}
+.d2d-hbtn.s{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);}
+
+/* Service scroll */
+.svc-scroll-row{display:flex;gap:8px;padding:0 10px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.svc-scroll-row::-webkit-scrollbar{display:none;}
+.svc-chip2{
+  flex-shrink:0;background:var(--bg2);border-radius:10px;
+  padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;border:1.5px solid transparent;transition:all .15s;min-width:68px;
+}
+.svc-chip2.sel{border-color:var(--red);background:#2a1018;}
+.svc-chip2 .sc2-icon{font-size:1.2rem;}
+.svc-chip2 .sc2-label{font-size:0.62rem;color:var(--txt2);font-weight:600;text-align:center;}
+
+/* Booking row */
+.booking-row{
+  background:var(--bg2);margin:0 10px 8px;border-radius:10px;
+  padding:13px 14px;cursor:pointer;transition:background .15s;
+  border:1px solid var(--sep);
+}
+.booking-row:active{background:var(--bg3);}
+.br-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.br-status{font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:3px;}
+.brs-confirmed{background:rgba(76,217,100,0.15);color:#4CD964;}
+.brs-completed{background:rgba(90,200,250,0.15);color:#5AC8FA;}
+.brs-pending{background:rgba(255,149,0,0.15);color:#FF9500;}
+.br-date{font-size:0.7rem;color:var(--txt3);}
+.br-title{font-size:0.9rem;font-weight:700;color:var(--txt);margin-bottom:4px;}
+.br-details{display:flex;gap:14px;}
+.br-detail{font-size:0.72rem;color:var(--txt3);}
+.br-detail strong{color:var(--txt2);font-weight:500;}
+.br-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--sep);}
+.br-price{font-size:0.9rem;font-weight:800;color:var(--red);}
+.br-ubill{font-size:0.62rem;color:var(--txt3);}
+.br-arr{color:rgba(255,255,255,0.2);font-size:0.8rem;}
+
+/* ===== SCHEDULE SCREEN ===== */
+.sched-step-bar{
+  display:flex;align-items:center;padding:10px 14px;
+  background:var(--bg2);border-bottom:1px solid var(--sep);flex-shrink:0;
+}
+.ssd{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;flex-shrink:0;}
+.ssd.done{background:var(--green);color:white;}
+.ssd.active{background:var(--red);color:white;box-shadow:0 0 0 3px rgba(200,16,46,0.3);}
+.ssd.fut{background:var(--bg4);color:var(--txt3);}
+.ssl{flex:1;height:2px;background:var(--sep);}
+.ssl.done{background:var(--green);}
+
+/* Service grid */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;}
+.svc-tile{
+  background:var(--bg2);border-radius:10px;padding:14px 12px;
+  border:1.5px solid transparent;cursor:pointer;transition:all .15s;
+}
+.svc-tile.sel{border-color:var(--red);background:#1f0e14;}
+.svc-tile .st-icon{font-size:1.4rem;margin-bottom:6px;}
+.svc-tile .st-name{font-size:0.85rem;font-weight:700;color:var(--txt);}
+.svc-tile .st-desc{font-size:0.68rem;color:var(--txt3);margin-top:2px;}
+
+/* Cal */
+.cal-box{background:var(--bg2);margin:0 10px 10px;border-radius:10px;overflow:hidden;border:1px solid var(--sep);}
+.cal-box-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--sep);}
+.cal-box-header h4{font-size:0.9rem;font-weight:700;color:var(--txt);}
+.cal-nav-btn{background:none;border:none;color:var(--red);font-size:0.9rem;cursor:pointer;padding:4px 8px;}
+.cal-cells{display:grid;grid-template-columns:repeat(7,1fr);padding:8px 6px;}
+.cc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:0.75rem;border-radius:50%;cursor:pointer;transition:all .15s;color:var(--txt2);}
+.cc.hdr{font-size:0.62rem;color:var(--txt3);font-weight:600;cursor:default;}
+.cc.other{opacity:0.25;}
+.cc.avail:hover{background:rgba(200,16,46,0.2);}
+.cc.today{border:1.5px solid var(--red);color:var(--red);font-weight:700;}
+.cc.sel{background:var(--red);color:white;font-weight:700;}
+.cc.unavail{opacity:0.2;cursor:not-allowed;}
+.cal-avail{padding:8px 14px 10px;font-size:0.72rem;color:var(--txt3);display:flex;align-items:center;gap:5px;}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+/* Time slots */
+.time-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 10px 10px;}
+.tslot{
+  background:var(--bg2);border:1.5px solid var(--sep);border-radius:8px;
+  padding:9px 4px;text-align:center;cursor:pointer;transition:all .15s;
+}
+.tslot.sel{background:var(--red);border-color:var(--red);}
+.tslot .ts-t{font-size:0.78rem;font-weight:700;color:var(--txt);display:block;}
+.tslot .ts-s{font-size:0.6rem;color:var(--green);display:block;margin-top:1px;}
+.tslot.sel .ts-s{color:rgba(255,255,255,0.6);}
+
+/* Form */
+.sec-label{font-size:0.62rem;color:var(--txt3);text-transform:uppercase;letter-spacing:0.8px;font-weight:600;padding:0 12px;margin-bottom:5px;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px;}
+.f-field{display:flex;flex-direction:column;gap:4px;}
+.f-field label{font-size:0.62rem;color:var(--txt3);text-transform:uppercase;letter-spacing:0.5px;}
+.f-field select,.f-field input{
+  background:var(--bg2);border:1px solid var(--sep);border-radius:8px;
+  padding:10px 12px;color:var(--txt);font-family:'Roboto',sans-serif;font-size:0.82rem;
+  outline:none;-webkit-appearance:none;appearance:none;
+}
+.f-field select:focus,.f-field input:focus{border-color:var(--red);}
+.load-row{display:flex;gap:6px;padding:0 10px 10px;}
+.lbtn{
+  flex:1;padding:9px 4px;border-radius:8px;text-align:center;
+  background:var(--bg2);border:1.5px solid var(--sep);cursor:pointer;
+  font-family:'Roboto',sans-serif;font-size:0.75rem;font-weight:600;color:var(--txt2);
+  transition:all .15s;
+}
+.lbtn.sel{background:var(--red);border-color:var(--red);color:white;}
+
+/* U-Bill */
+.ubill-box{margin:0 10px 10px;background:#1a1405;border:1.5px solid rgba(241,190,72,0.3);border-radius:10px;padding:13px;}
+.ubill-box-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ubill-tag{background:var(--red);color:white;font-size:0.58rem;font-weight:800;padding:2px 6px;border-radius:3px;letter-spacing:0.5px;}
+.ubill-box-hdr span{font-size:0.85rem;font-weight:700;color:var(--gold);}
+.ubill-row{display:flex;gap:7px;}
+.ubill-row input{flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(241,190,72,0.25);border-radius:7px;padding:9px 11px;color:var(--txt);font-family:'Roboto',sans-serif;font-size:0.8rem;outline:none;}
+.ubill-row input::placeholder{color:var(--txt3);}
+.ubill-btn{background:var(--gold);color:#111;border:none;border-radius:7px;padding:9px 12px;font-family:'Roboto',sans-serif;font-size:0.75rem;font-weight:800;cursor:pointer;white-space:nowrap;}
+.ubill-msg{margin-top:6px;font-size:0.7rem;font-weight:500;}
+
+/* Bottom CTA */
+.bottom-cta{
+  background:var(--bg2);border-top:1px solid var(--sep);
+  padding:12px 12px 24px;flex-shrink:0;
+}
+.bca-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.bca-label{font-size:0.75rem;color:var(--txt3);}
+.bca-price{font-size:1.1rem;font-weight:800;color:var(--red);}
+.bca-btn{
+  width:100%;padding:14px;border-radius:10px;border:none;
+  background:var(--red);color:white;
+  font-family:'Roboto',sans-serif;font-size:0.95rem;font-weight:700;
+  cursor:pointer;transition:all .15s;
+}
+.bca-btn:active{background:var(--red-d);}
+
+/* ===== BOOKING DETAIL ===== */
+.bd-hero{
+  background:linear-gradient(135deg,var(--bg2),#1f1f1f);
+  margin:10px;border-radius:12px;padding:16px;
+  border:1px solid var(--sep);
+}
+.bd-status{display:inline-flex;align-items:center;gap:4px;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:3px;margin-bottom:8px;}
+.bd-title{font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:3px;}
+.bd-id{font-size:0.72rem;color:var(--txt3);margin-bottom:10px;}
+.bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.bd-cell{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 11px;}
+.bd-cell .bdc-l{font-size:0.6rem;color:var(--txt3);text-transform:uppercase;letter-spacing:0.5px;}
+.bd-cell .bdc-v{font-size:0.82rem;font-weight:600;color:var(--txt);margin-top:2px;}
+
+.track-card{background:var(--bg2);margin:0 10px 10px;border-radius:10px;padding:14px;border:1px solid var(--sep);}
+.track-card h4{font-size:0.82rem;font-weight:700;color:var(--txt);margin-bottom:12px;}
+.track-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.tr-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:700;}
+.tr-dot.done{background:var(--green);color:white;}
+.tr-dot.active{background:var(--red);color:white;box-shadow:0 0 0 3px rgba(200,16,46,0.25);}
+.tr-dot.fut{background:var(--bg4);color:var(--txt3);}
+.tr-text .tr-title{font-size:0.82rem;font-weight:600;color:var(--txt);}
+.tr-text .tr-time{font-size:0.68rem;color:var(--txt3);}
+
+/* ===== CONFIRM SCREEN ===== */
+#s-confirm{background:var(--bg);align-items:center;justify-content:center;padding:30px 20px;}
+.confirm-icon{font-size:4.5rem;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;margin-bottom:16px;}
+@keyframes popIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+#s-confirm h2{font-size:1.3rem;font-weight:700;color:var(--txt);margin-bottom:8px;text-align:center;}
+#s-confirm p{font-size:0.82rem;color:var(--txt3);text-align:center;line-height:1.6;margin-bottom:20px;}
+.confirm-box{background:var(--bg2);border-radius:10px;width:100%;padding:14px;margin-bottom:16px;border:1px solid var(--sep);}
+.cb-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--sep);}
+.cb-row:last-child{border-bottom:none;}
+.cb-k{font-size:0.78rem;color:var(--txt3);}
+.cb-v{font-size:0.78rem;font-weight:600;color:var(--txt);}
+.confirm-done{width:100%;padding:13px;border-radius:10px;border:none;background:var(--red);color:white;font-family:'Roboto',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;}
+
+/* ===== COURSES ===== */
+.course-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid var(--sep);cursor:pointer;}
+.course-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.course-info strong{display:block;font-size:0.86rem;font-weight:600;color:var(--txt);}
+.course-info span{font-size:0.72rem;color:var(--txt3);}
+.course-time{font-size:0.72rem;color:var(--txt3);flex-shrink:0;text-align:right;}
+
+/* ===== CYRIDE SCREEN ===== */
+.cyride-route-row{
+  background:var(--bg2);margin:5px 10px;border-radius:10px;
+  padding:13px 14px;display:flex;align-items:center;gap:12px;
+  border:1px solid var(--sep);cursor:pointer;transition:background .15s;
+}
+.cyride-route-row:active{background:var(--bg3);}
+.cyr-num{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:800;color:white;flex-shrink:0;}
+.cyr-info{flex:1;}
+.cyr-info strong{display:block;font-size:0.88rem;font-weight:600;color:var(--txt);}
+.cyr-info span{font-size:0.72rem;color:var(--txt3);}
+.cyr-next{text-align:right;}
+.cyr-next .cn-t{font-size:0.82rem;font-weight:700;color:var(--green);}
+.cyr-next .cn-l{font-size:0.62rem;color:var(--txt3);}
+
+/* util */
+.pad10{padding:10px 10px 0;}
+.section-hdr{font-size:0.65rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;font-weight:600;padding:8px 12px 4px;}
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+<div class="phone-hint">MyState · Iowa State University · Interactive App Prototype</div>
+<div class="phone">
+<div class="phone-screen">
+<div class="di"></div>
+
+<!-- STATUS BAR -->
+<div class="sbar">
+  <span class="sbar-time" id="clock">9:13</span>
+  <div class="sbar-icons"><span>●●●</span><span>📶</span><span>54%</span></div>
+</div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-avatar">JD</div>
+    <div class="sidebar-user"><strong>John Doe</strong><span>jdoe@iastate.edu</span></div>
+  </div>
+  <div class="sidebar-items">
+    <div class="sidebar-item active" onclick="navTo('s-dashboard');closeSidebar()"><span class="si-icon">📊</span><span class="si-label">Dashboard</span></div>
+    <div class="sidebar-item" onclick="navTo('s-courses');closeSidebar()"><span class="si-icon">📚</span><span class="si-label">Courses</span></div>
+    <div class="sidebar-item" onclick="navTo('s-cyride');closeSidebar()"><span class="si-icon">🚌</span><span class="si-label">CyRide</span></div>
+    <div class="sidebar-item" onclick="navTo('s-dining');closeSidebar()"><span class="si-icon">🍽️</span><span class="si-label">Dining</span></div>
+    <div class="sidebar-item"><span class="si-icon">📖</span><span class="si-label">Directory</span></div>
+    <div class="sidebar-item"><span class="si-icon">📅</span><span class="si-label">Events</span></div>
+    <div class="sidebar-item"><span class="si-icon">🏈</span><span class="si-label">Fans</span></div>
+    <div class="sidebar-item"><span class="si-icon">🧺</span><span class="si-label">Laundry</span></div>
+    <div class="sidebar-item"><span class="si-icon">🗺️</span><span class="si-label">Map</span></div>
+    <div class="sidebar-item"><span class="si-icon">📰</span><span class="si-label">News</span></div>
+    <div class="sidebar-item" onclick="navTo('s-d2d');closeSidebar()"><span class="si-icon">📦</span><span class="si-label">Moving (D2D)</span></div>
+    <div class="sidebar-item"><span class="si-icon">⚙️</span><span class="si-label">Settings</span></div>
+  </div>
+</div>
+
+<!-- ████ SPLASH ████ -->
+<div class="screen active" id="s-splash" style="background:#C8102E;align-items:center;justify-content:flex-end;padding-bottom:60px;">
+  <div class="splash-skyline"></div>
+  <div class="splash-text" style="z-index:10;text-align:center;">
+    <p style="color:rgba(255,255,255,0.85);font-size:1rem;font-weight:300;">Welcome to</p>
+    <h1 style="color:white;font-size:1.8rem;font-weight:300;">My<strong style="font-weight:700;">State</strong></h1>
+    <div class="splash-dots" style="margin-top:14px;">
+      <div class="splash-dot active"></div>
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+    </div>
+  </div>
+  <div class="splash-next" onclick="navTo('s-dashboard')">Next ›</div>
+</div>
+
+<!-- ████ DASHBOARD ████ -->
+<div class="screen" id="s-dashboard">
+  <div class="topbar">
+    <div class="topbar-menu" onclick="openSidebar()">☰</div>
+    <div class="topbar-search"><span>🔍</span><span>Search MyState</span></div>
+    <div class="topbar-icon">🔔</div>
+  </div>
+  <div class="sbody">
+    <!-- Weather -->
+    <div class="weather-card">
+      <div class="weather-top">
+        <div>
+          <div class="weather-date">Thursday, Mar 3, 2026</div>
+          <div class="weather-main" style="margin-top:4px;">
+            <div>
+              <div class="weather-temp">34°</div>
+              <div class="weather-hi-lo">Hi: 38° · Lo: 28°</div>
+            </div>
+            <div style="margin-left:8px;">
+              <div class="weather-icon">❄️</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);margin-top:2px;">Light Snow</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.45);margin-bottom:4px;">Ames, IA</div>
+          <div class="weather-details" style="justify-content:flex-end;flex-direction:column;gap:2px;align-items:flex-end;">
+            <div class="wd-item" style="flex-direction:row;gap:6px;"><span class="wd-label">Wind</span><span class="wd-val">12 mph</span></div>
+            <div class="wd-item" style="flex-direction:row;gap:6px;"><span class="wd-label">Humidity</span><span class="wd-val">78%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="weather-forecast">
+        <div class="wf-day"><div class="wfd-label">Fri</div><div class="wfd-icon">🌥️</div><div class="wfd-temp">38°</div></div>
+        <div class="wf-day"><div class="wfd-label">Sat</div><div class="wfd-icon">☀️</div><div class="wfd-temp">42°</div></div>
+        <div class="wf-day"><div class="wfd-label">Sun</div><div class="wfd-icon">☀️</div><div class="wfd-temp">45°</div></div>
+        <div class="wf-day"><div class="wfd-label">Mon</div><div class="wfd-icon">🌧️</div><div class="wfd-temp">40°</div></div>
+        <div class="wf-day"><div class="wfd-label">Tue</div><div class="wfd-icon">⛅</div><div class="wfd-temp">37°</div></div>
+      </div>
+    </div>
+
+    <!-- D2D CARD -->
+    <div class="d2d-dash-card" onclick="navTo('s-d2d')">
+      <div class="d2d-dc-header">
+        <span>📦 Dorm2Door — Moving Service</span>
+        <span class="d2d-dc-new">NEW</span>
+      </div>
+      <div class="d2d-dc-body">
+        <h3>Book Your Move</h3>
+        <p>ISU student moving service. Move in, move out, store — pay with U-Bill.</p>
+        <div class="d2d-dc-pills">
+          <span class="d2d-pill">Move-In</span>
+          <span class="d2d-pill">Move-Out</span>
+          <span class="d2d-pill">Storage</span>
+          <span class="d2d-pill">U-Bill Pay</span>
+        </div>
+        <button class="d2d-dc-btn" onclick="event.stopPropagation();navTo('s-schedule')">Schedule a Move →</button>
+      </div>
+    </div>
+
+    <!-- Courses -->
+    <div class="dash-section">
+      <div class="dash-section-title">Today's Classes</div>
+      <div class="dash-card">
+        <div class="dash-row">
+          <div class="dash-row-icon" style="background:#1e3a5f;"><span>💻</span></div>
+          <div class="dash-row-text"><strong>COM S 309</strong><span>Sweeney Hall 123 · 9:00 AM</span></div>
+          <div class="dash-row-right">Starting soon</div>
+        </div>
+        <div class="dash-row">
+          <div class="dash-row-icon" style="background:#1a3020;"><span>📐</span></div>
+          <div class="dash-row-text"><strong>MATH 314</strong><span>Carver 204 · 11:00 AM</span></div>
+          <div class="dash-row-right">2 hrs</div>
+        </div>
+        <div class="dash-row" onclick="navTo('s-courses')">
+          <div class="dash-row-icon" style="background:#2a1a1f;"><span>📋</span></div>
+          <div class="dash-row-text"><strong>View all courses</strong><span>5 courses this semester</span></div>
+          <div class="dash-row-right">›</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <div class="dash-section">
+      <div class="dash-section-title">Quick Access</div>
+      <div class="dash-card">
+        <div class="dash-row" onclick="navTo('s-dining')">
+          <div class="dash-row-icon" style="background:#2a1a1f;"><span>🍽️</span></div>
+          <div class="dash-row-text"><strong>Dining Halls</strong><span>Friley · Linden · Hub</span></div>
+          <div class="dash-row-right">›</div>
+        </div>
+        <div class="dash-row" onclick="navTo('s-cyride')">
+          <div class="dash-row-icon" style="background:#0f2040;"><span>🚌</span></div>
+          <div class="dash-row-text"><strong>CyRide</strong><span>Nearest stop: 3 min</span></div>
+          <div class="dash-row-right" style="color:var(--green);font-weight:700;">3 min</div>
+        </div>
+        <div class="dash-row">
+          <div class="dash-row-icon" style="background:#1a2010;"><span>💳</span></div>
+          <div class="dash-row-text"><strong>U-Bill</strong><span>Balance due: $245.00</span></div>
+          <div class="dash-row-right" style="color:var(--red);font-weight:700;">Due Apr 1</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+
+  <!-- CyRide bar -->
+  <div class="cyride-bar" onclick="navTo('s-cyride')">
+    <div class="cyride-bar-top">
+      <span class="cyride-label">🚌 CyRide · Nearest Stops ▾</span>
+      <span class="cyride-stop">📍 22 Frederiksen</span>
+    </div>
+    <div class="cyride-routes">
+      <div class="route-chip" style="background:#C8102E;"><span class="rc-num">21 Cardinal</span><span class="rc-time">· 3 min</span></div>
+      <div class="route-chip" style="background:#0055A5;"><span class="rc-num">31 Cy-Ride</span><span class="rc-time">· 9 min</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ DORM2DOOR HOME ████ -->
+<div class="screen" id="s-d2d">
+  <div class="d2d-header-bar">
+    <div class="d2d-hb-back" onclick="navBack('s-dashboard')">‹ MyState</div>
+    <div class="d2d-hb-title">Dorm2Door</div>
+    <div class="d2d-hb-icon">🔔</div>
+  </div>
+  <div class="sbody">
+    <div class="d2d-hero">
+      <h2>Dorm<em>2</em>Door</h2>
+      <p>Book your move · Pay with U-Bill · By students, for students.</p>
+      <div class="d2d-hero-btns">
+        <button class="d2d-hbtn p" onclick="navTo('s-schedule')">📅 Schedule Move</button>
+        <button class="d2d-hbtn s" onclick="navTo('s-mybookings')">📋 My Bookings</button>
+      </div>
+    </div>
+
+    <div class="section-hdr">Services</div>
+    <div class="svc-scroll-row">
+      <div class="svc-chip2 sel"><span class="sc2-icon">🏠</span><span class="sc2-label">Move-In</span></div>
+      <div class="svc-chip2"><span class="sc2-icon">📦</span><span class="sc2-label">Move-Out</span></div>
+      <div class="svc-chip2"><span class="sc2-icon">🏪</span><span class="sc2-label">Storage</span></div>
+      <div class="svc-chip2"><span class="sc2-icon">🔄</span><span class="sc2-label">Transfer</span></div>
+      <div class="svc-chip2"><span class="sc2-icon">📋</span><span class="sc2-label">Pack/Unpack</span></div>
+    </div>
+
+    <div class="section-hdr">Upcoming</div>
+    <div class="booking-row" onclick="navTo('s-bookingdetail')">
+      <div class="br-top"><span class="br-status brs-confirmed">● Confirmed</span><span class="br-date">Mar 19, 2026</span></div>
+      <div class="br-title">Move-Out — Friley Hall</div>
+      <div class="br-details">
+        <div class="br-detail">Time: <strong>10:30 AM</strong></div>
+        <div class="br-detail">Load: <strong>Medium</strong></div>
+      </div>
+      <div class="br-footer">
+        <div><div class="br-price">$55.00</div><div class="br-ubill">via U-Bill</div></div>
+        <span class="br-arr">›</span>
+      </div>
+    </div>
+
+    <div class="section-hdr">About</div>
+    <div style="background:var(--bg2);margin:0 10px 10px;border-radius:10px;overflow:hidden;border:1px solid var(--sep);">
+      <div class="dash-row"><div class="dash-row-icon" style="background:#2a1018;">📍</div><div class="dash-row-text"><strong>Located in Ames, Iowa</strong><span>University-focused service</span></div><span class="dash-row-right">›</span></div>
+      <div class="dash-row"><div class="dash-row-icon" style="background:#0f2040;">👥</div><div class="dash-row-text"><strong>By Students, For Students</strong><span>5 ISU co-founders</span></div><span class="dash-row-right">›</span></div>
+      <div class="dash-row"><div class="dash-row-icon" style="background:#1a2010;">⭐</div><div class="dash-row-text"><strong>Reviews · 4.9 / 5</strong><span>150+ moves completed</span></div><span class="dash-row-right">›</span></div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="cyride-bar" onclick="navTo('s-cyride')">
+    <div class="cyride-bar-top"><span class="cyride-label">🚌 CyRide · Nearest Stops ▾</span><span class="cyride-stop">📍 22 Frederiksen</span></div>
+    <div class="cyride-routes">
+      <div class="route-chip" style="background:#C8102E;"><span class="rc-num">21 Cardinal</span><span class="rc-time">· 3 min</span></div>
+      <div class="route-chip" style="background:#0055A5;"><span class="rc-num">31 Cy-Ride</span><span class="rc-time">· 9 min</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ SCHEDULE ████ -->
+<div class="screen" id="s-schedule">
+  <div class="topbar">
+    <div class="topbar-back" onclick="navBack('s-d2d')">‹ Back</div>
+    <div class="topbar-title">Schedule a Move</div>
+    <div class="topbar-icon" style="font-size:0.8rem;color:var(--txt3);">Help</div>
+  </div>
+  <div class="sched-step-bar">
+    <div class="ssd done" id="ss1">✓</div><div class="ssl done" id="sl1"></div>
+    <div class="ssd active" id="ss2">2</div><div class="ssl" id="sl2"></div>
+    <div class="ssd fut" id="ss3">3</div><div class="ssl" id="sl3"></div>
+    <div class="ssd fut" id="ss4">4</div>
+  </div>
+  <div class="sbody" style="padding-top:6px;">
+    <div class="section-hdr">Service Type</div>
+    <div class="svc-grid">
+      <div class="svc-tile sel" onclick="pickSvc(this)"><div class="st-icon">🏠</div><div class="st-name">Move-In</div><div class="st-desc">Into a dorm</div></div>
+      <div class="svc-tile" onclick="pickSvc(this)"><div class="st-icon">📦</div><div class="st-name">Move-Out</div><div class="st-desc">End of semester</div></div>
+      <div class="svc-tile" onclick="pickSvc(this)"><div class="st-icon">🏪</div><div class="st-name">Storage</div><div class="st-desc">Summer storage</div></div>
+      <div class="svc-tile" onclick="pickSvc(this)"><div class="st-icon">🔄</div><div class="st-name">Transfer</div><div class="st-desc">Dorm to dorm</div></div>
+    </div>
+
+    <div class="section-hdr">Select Date</div>
+    <div class="cal-box">
+      <div class="cal-box-header">
+        <button class="cal-nav-btn" onclick="calNv(-1)">◀</button>
+        <h4 id="calH">March 2026</h4>
+        <button class="cal-nav-btn" onclick="calNv(1)">▶</button>
+      </div>
+      <div class="cal-cells" id="calG"></div>
+      <div class="cal-avail"><span class="avail-dot"></span><span id="calMsg">Select a date to see availability</span></div>
+    </div>
+
+    <div class="section-hdr">Select Time</div>
+    <div class="time-row">
+      <div class="tslot" onclick="pickT(this)"><span class="ts-t">9:00 AM</span><span class="ts-s">8 spots</span></div>
+      <div class="tslot sel" onclick="pickT(this)"><span class="ts-t">10:30 AM</span><span class="ts-s">6 spots</span></div>
+      <div class="tslot" onclick="pickT(this)"><span class="ts-t">12:00 PM</span><span class="ts-s">5 spots</span></div>
+      <div class="tslot" onclick="pickT(this)"><span class="ts-t">1:30 PM</span><span class="ts-s">3 spots</span></div>
+      <div class="tslot" onclick="pickT(this)"><span class="ts-t">3:00 PM</span><span class="ts-s">7 spots</span></div>
+      <div class="tslot" onclick="pickT(this)"><span class="ts-t">4:30 PM</span><span class="ts-s">2 spots</span></div>
+    </div>
+
+    <div class="section-hdr">Locations</div>
+    <div class="form-row2">
+      <div class="f-field"><label>Pickup</label>
+        <select id="fpickup" onchange="calcP()">
+          <option>Friley Hall</option><option>State Hall</option><option>Linden Hall</option><option>Maple Hall</option><option>Helser Hall</option><option>Off-Campus</option>
+        </select>
+      </div>
+      <div class="f-field"><label>Drop-off</label>
+        <select id="fdropoff" onchange="calcP()">
+          <option>Off-Campus</option><option>Maple Hall</option><option>State Hall</option><option>Friley Hall</option><option>Linden Hall</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-hdr">Load Size</div>
+    <div class="load-row">
+      <div class="lbtn" onclick="pickL(this)">Small<br><small>+$10</small></div>
+      <div class="lbtn sel" onclick="pickL(this)">Medium<br><small>+$20</small></div>
+      <div class="lbtn" onclick="pickL(this)">Large<br><small>+$35</small></div>
+    </div>
+
+    <div class="section-hdr" style="margin-top:4px;">U-Bill Payment</div>
+    <div class="ubill-box">
+      <div class="ubill-box-hdr"><span class="ubill-tag">U-BILL</span><span>Iowa State University</span></div>
+      <div class="ubill-row">
+        <input type="text" placeholder="netid@iastate.edu" id="uid" oninput="resetU()">
+        <button class="ubill-btn" onclick="doVerify()">Verify</button>
+      </div>
+      <div class="ubill-msg" id="umsg"></div>
+    </div>
+    <div style="height:90px;"></div>
+  </div>
+  <div class="bottom-cta">
+    <div class="bca-row"><span class="bca-label">Total (U-Bill)</span><span class="bca-price" id="priceOut">$55.00</span></div>
+    <button class="bca-btn" onclick="doConfirm()">Confirm Booking →</button>
+  </div>
+</div>
+
+<!-- ████ MY BOOKINGS ████ -->
+<div class="screen" id="s-mybookings">
+  <div class="topbar">
+    <div class="topbar-back" onclick="navBack('s-d2d')">‹ Back</div>
+    <div class="topbar-title">My Bookings</div>
+    <div class="topbar-icon" onclick="navTo('s-schedule')" style="color:var(--red);font-size:1.3rem;">+</div>
+  </div>
+  <div class="sbody" style="padding:6px 0;">
+    <div style="display:flex;gap:6px;padding:8px 10px;">
+      <div class="lbtn sel" style="flex:none;padding:6px 14px;font-size:0.75rem;">All</div>
+      <div class="lbtn" style="flex:none;padding:6px 14px;font-size:0.75rem;">Upcoming</div>
+      <div class="lbtn" style="flex:none;padding:6px 14px;font-size:0.75rem;">Past</div>
+    </div>
+    <div class="booking-row" onclick="navTo('s-bookingdetail')">
+      <div class="br-top"><span class="br-status brs-confirmed">● Confirmed</span><span class="br-date">Mar 19, 2026</span></div>
+      <div class="br-title">Move-Out — Friley Hall</div>
+      <div class="br-details"><div class="br-detail">10:30 AM</div><div class="br-detail">Medium Load</div></div>
+      <div class="br-footer"><div><div class="br-price">$55.00</div><div class="br-ubill">U-Bill</div></div><span class="br-arr">›</span></div>
+    </div>
+    <div class="booking-row">
+      <div class="br-top"><span class="br-status brs-completed">✓ Completed</span><span class="br-date">Aug 18, 2025</span></div>
+      <div class="br-title">Move-In — State Hall</div>
+      <div class="br-details"><div class="br-detail">9:00 AM</div><div class="br-detail">Large Load</div></div>
+      <div class="br-footer"><div><div class="br-price">$70.00</div><div class="br-ubill">U-Bill</div></div><span style="font-size:0.8rem;color:var(--gold);font-weight:700;">⭐ Rate</span></div>
+    </div>
+    <div class="booking-row">
+      <div class="br-top"><span class="br-status brs-completed">✓ Completed</span><span class="br-date">Jan 12, 2025</span></div>
+      <div class="br-title">Transfer — Linden → Maple</div>
+      <div class="br-details"><div class="br-detail">1:30 PM</div><div class="br-detail">Small Load</div></div>
+      <div class="br-footer"><div><div class="br-price">$35.00</div><div class="br-ubill">U-Bill</div></div><span class="br-arr">›</span></div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="cyride-bar"><div class="cyride-bar-top"><span class="cyride-label">🚌 CyRide · Nearest Stops ▾</span><span class="cyride-stop">📍 22 Frederiksen</span></div><div class="cyride-routes"><div class="route-chip" style="background:#C8102E;"><span class="rc-num">21 Cardinal</span><span class="rc-time">· 3 min</span></div></div></div>
+</div>
+
+<!-- ████ BOOKING DETAIL ████ -->
+<div class="screen" id="s-bookingdetail">
+  <div class="topbar">
+    <div class="topbar-back" onclick="navBack('s-d2d')">‹ Back</div>
+    <div class="topbar-title">Booking Details</div>
+    <div class="topbar-icon">⋯</div>
+  </div>
+  <div class="sbody" style="padding:10px 0;">
+    <div class="bd-hero">
+      <div class="bd-status brs-confirmed">● Confirmed</div>
+      <div class="bd-title">Move-Out — Friley Hall</div>
+      <div class="bd-id">Booking #D2D-20260319-042</div>
+      <div class="bd-grid">
+        <div class="bd-cell"><div class="bdc-l">Date</div><div class="bdc-v">Mar 19, 2026</div></div>
+        <div class="bd-cell"><div class="bdc-l">Time</div><div class="bdc-v">10:30 AM</div></div>
+        <div class="bd-cell"><div class="bdc-l">Pickup</div><div class="bdc-v">Friley Hall</div></div>
+        <div class="bd-cell"><div class="bdc-l">Drop-off</div><div class="bdc-v">Off-Campus</div></div>
+        <div class="bd-cell"><div class="bdc-l">Load</div><div class="bdc-v">Medium</div></div>
+        <div class="bd-cell"><div class="bdc-l">Total</div><div class="bdc-v" style="color:var(--red);">$55 · U-Bill</div></div>
+      </div>
+    </div>
+    <div class="track-card">
+      <h4>Move Status</h4>
+      <div class="track-row"><div class="tr-dot done">✓</div><div class="tr-text"><div class="tr-title">Booking Confirmed</div><div class="tr-time">Mar 3 · 9:41 AM</div></div></div>
+      <div class="track-row"><div class="tr-dot done">✓</div><div class="tr-text"><div class="tr-title">Crew Assigned</div><div class="tr-time">Mar 4 · 2:15 PM</div></div></div>
+      <div class="track-row"><div class="tr-dot active">→</div><div class="tr-text"><div class="tr-title">Move Day Approaching</div><div class="tr-time">Mar 19 · 10:30 AM</div></div></div>
+      <div class="track-row"><div class="tr-dot fut">4</div><div class="tr-text"><div class="tr-title">Move Completed</div><div class="tr-time">Pending</div></div></div>
+    </div>
+    <div class="section-hdr">Assigned Crew</div>
+    <div style="background:var(--bg2);margin:0 10px 10px;border-radius:10px;overflow:hidden;border:1px solid var(--sep);">
+      <div class="dash-row"><div class="dash-row-icon" style="background:#2a1018;">👷</div><div class="dash-row-text"><strong>Brandon Gerrans</strong><span>Lead Mover · ⭐ 4.9</span></div><span style="font-size:1.2rem;">📞</span></div>
+      <div class="dash-row"><div class="dash-row-icon" style="background:#2a1018;">👷</div><div class="dash-row-text"><strong>Tommy LaPorte</strong><span>Mover · ⭐ 4.8</span></div><span style="font-size:1.2rem;">📞</span></div>
+    </div>
+    <div style="padding:0 10px;"><button onclick="alert('Cancellations within 24hrs may incur a fee.')" style="width:100%;padding:12px;border-radius:8px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-family:'Roboto',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;">Cancel Booking</button></div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="cyride-bar"><div class="cyride-bar-top"><span class="cyride-label">🚌 CyRide ▾</span><span class="cyride-stop">📍 3 min away</span></div><div class="cyride-routes"><div class="route-chip" style="background:#C8102E;"><span class="rc-num">21 Cardinal</span><span class="rc-time">· 3 min</span></div></div></div>
+</div>
+
+<!-- ████ CONFIRM ████ -->
+<div class="screen" id="s-confirm" style="background:var(--bg);align-items:center;justify-content:center;padding:30px 20px;text-align:center;">
+  <div class="confirm-icon">✅</div>
+  <h2 style="color:var(--txt);font-size:1.3rem;font-weight:700;margin-bottom:8px;">Booking Confirmed!</h2>
+  <p style="color:var(--txt3);font-size:0.82rem;line-height:1.6;margin-bottom:20px;">Your move is booked and charged to your ISU U-Bill. Check your ISU email for confirmation.</p>
+  <div class="confirm-box">
+    <div class="cb-row"><span class="cb-k">Service</span><span class="cb-v" id="cv-svc">Move-In</span></div>
+    <div class="cb-row"><span class="cb-k">Date</span><span class="cb-v" id="cv-date">Mar 19, 2026</span></div>
+    <div class="cb-row"><span class="cb-k">Time</span><span class="cb-v" id="cv-time">10:30 AM</span></div>
+    <div class="cb-row"><span class="cb-k">Pickup</span><span class="cb-v" id="cv-pickup">Friley Hall</span></div>
+    <div class="cb-row"><span class="cb-k">Total (U-Bill)</span><span class="cb-v" style="color:var(--red);" id="cv-total">$55.00</span></div>
+  </div>
+  <button class="confirm-done" onclick="navTo('s-d2d')" style="width:100%;padding:13px;border-radius:10px;border:none;background:var(--red);color:white;font-family:'Roboto',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;">Done → Back to MyState</button>
+</div>
+
+<!-- ████ COURSES ████ -->
+<div class="screen" id="s-courses">
+  <div class="topbar"><div class="topbar-menu" onclick="openSidebar()">☰</div><div class="topbar-title">Courses</div><div class="topbar-icon">🔍</div></div>
+  <div class="sbody">
+    <div class="section-hdr" style="padding-top:10px;">Spring 2026</div>
+    <div style="background:var(--bg2);margin:0 10px;border-radius:10px;overflow:hidden;border:1px solid var(--sep);">
+      <div class="course-item"><div class="course-dot" style="background:#C8102E;"></div><div class="course-info" style="flex:1;"><strong>COM S 309 – Software Dev</strong><span>MWF · Sweeney 123</span></div><div class="course-time">9:00 AM<br>Grade: A</div></div>
+      <div class="course-item"><div class="course-dot" style="background:#0055A5;"></div><div class="course-info" style="flex:1;"><strong>MATH 314 – Linear Algebra</strong><span>TTh · Carver 204</span></div><div class="course-time">11:00 AM<br>Grade: A-</div></div>
+      <div class="course-item"><div class="course-dot" style="background:#34C759;"></div><div class="course-info" style="flex:1;"><strong>COM S 363 – Databases</strong><span>TTh · Atanasoff 233</span></div><div class="course-time">2:10 PM<br>Grade: B+</div></div>
+      <div class="course-item"><div class="course-dot" style="background:#FF9500;"></div><div class="course-info" style="flex:1;"><strong>ENGL 302 – Tech Writing</strong><span>MWF · Ross 020</span></div><div class="course-time">1:10 PM<br>Grade: B</div></div>
+      <div class="course-item" style="border:none;"><div class="course-dot" style="background:#AF52DE;"></div><div class="course-info" style="flex:1;"><strong>LIB ED – Ethics in Tech</strong><span>TTh · Hamilton 680</span></div><div class="course-time">3:40 PM<br>Grade: A</div></div>
+    </div>
+    <div style="background:var(--bg2);margin:10px;border-radius:10px;padding:14px;border:1px solid var(--sep);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.8rem;color:var(--txt3);">Semester GPA</span><span style="font-size:0.9rem;font-weight:800;color:var(--red);">3.7</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.8rem;color:var(--txt3);">Cumulative GPA</span><span style="font-size:0.9rem;font-weight:800;color:var(--red);">3.65</span></div>
+      <div style="display:flex;justify-content:space-between;"><span style="font-size:0.8rem;color:var(--txt3);">Credits Completed</span><span style="font-size:0.9rem;font-weight:800;color:var(--txt);">75 / 128</span></div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="cyride-bar"><div class="cyride-bar-top"><span class="cyride-label">🚌 CyRide ▾</span><span class="cyride-stop">📍 22 Frederiksen</span></div><div class="cyride-routes"><div class="route-chip" style="background:#C8102E;"><span class="rc-num">21 Cardinal</span><span class="rc-time">· 3 min</span></div><div class="route-chip" style="background:#0055A5;"><span class="rc-num">31 Cy-Ride</span><span class="rc-time">· 9 min</span></div></div></div>
+</div>
+
+<!-- ████ CYRIDE SCREEN ████ -->
+<div class="screen" id="s-cyride">
+  <div class="topbar"><div class="topbar-menu" onclick="openSidebar()">☰</div><div class="topbar-title">CyRide</div><div class="topbar-icon">★</div></div>
+  <div class="sbody" style="padding:6px 0;">
+    <div class="section-hdr">Nearest Stop: 22 Frederiksen</div>
+    <div class="cyride-route-row"><div class="cyr-num" style="background:#C8102E;">21</div><div class="cyr-info"><strong>21 Cardinal</strong><span>Frederiksen → Union → Parks Library</span></div><div class="cyr-next"><div class="cn-t">3 min</div><div class="cn-l">then 18 min</div></div></div>
+    <div class="cyride-route-row"><div class="cyr-num" style="background:#0055A5;">31</div><div class="cyr-info"><strong>31 Cy-Ride</strong><span>Frederiksen → Stadium → Gilman</span></div><div class="cyr-next"><div class="cn-t">9 min</div><div class="cn-l">then 22 min</div></div></div>
+    <div class="cyride-route-row"><div class="cyr-num" style="background:#F1BE48;color:#111;">35</div><div class="cyr-info"><strong>35 Gold</strong><span>Frederiksen → Vet Med → Research Park</span></div><div class="cyr-next"><div class="cn-t">14 min</div><div class="cn-l">then 29 min</div></div></div>
+    <div class="cyride-route-row"><div class="cyr-num" style="background:#34C759;">32</div><div class="cyr-info"><strong>32 Plum</strong><span>Frederiksen → Campustown → Hospital</span></div><div class="cyr-next"><div class="cn-t">21 min</div><div class="cn-l">then 35 min</div></div></div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="cyride-bar"><div class="cyride-bar-top"><span class="cyride-label">🚌 All Routes</span><span class="cyride-stop" style="color:var(--red);">Schedule ›</span></div><div class="cyride-routes"><div class="route-chip" style="background:#C8102E;">21</div><div class="route-chip" style="background:#0055A5;">31</div><div class="route-chip" style="background:#F1BE48;color:#111;">35</div><div class="route-chip" style="background:#34C759;">32</div></div></div>
+</div>
+
+<!-- ████ DINING ████ -->
+<div class="screen" id="s-dining">
+  <div class="topbar"><div class="topbar-menu" onclick="openSidebar()">☰</div><div class="topbar-title">Dining</div><div class="topbar-icon">★</div></div>
+  <div class="sbody" style="padding:6px 0;">
+    <div class="section-hdr" style="padding-top:10px;">Dining Halls</div>
+    <div class="booking-row" style="margin-bottom:0;">
+      <div style="font-size:1.8rem;margin-bottom:6px;">🍽️</div>
+      <div class="br-title">Friley Windows</div>
+      <div style="font-size:0.75rem;color:var(--txt3);margin-bottom:6px;">Friley Hall · South Campus</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:10px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.7rem;color:var(--txt3);">Breakfast</span><span style="font-size:0.72rem;color:var(--txt2);">7:00 – 10:00am</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.7rem;color:var(--txt3);">Lunch</span><span style="font-size:0.72rem;color:var(--txt2);">11:00am – 3:00pm</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.7rem;color:var(--txt3);">Dinner</span><span style="font-size:0.72rem;color:var(--txt2);">3:00 – 7:00pm</span></div>
+        <div style="display:flex;justify-content:space-between;"><span style="font-size:0.7rem;color:var(--txt3);">Late Night</span><span style="font-size:0.72rem;color:var(--txt2);">7:00 – 11:00pm</span></div>
+      </div>
+    </div>
+    <div class="booking-row">
+      <div style="font-size:1.8rem;margin-bottom:6px;">🍕</div>
+      <div class="br-title">Linden Dining</div>
+      <div style="font-size:0.75rem;color:var(--txt3);margin-bottom:6px;">Linden Hall · Central Campus</div>
+      <div style="font-size:0.72rem;color:var(--green);">● Open now · Lunch until 3:00 PM</div>
+    </div>
+    <div class="booking-row" style="margin-bottom:0;">
+      <div style="font-size:1.8rem;margin-bottom:6px;">☕</div>
+      <div class="br-title">The Hub</div>
+      <div style="font-size:0.75rem;color:var(--txt3);margin-bottom:6px;">Memorial Union · Central</div>
+      <div style="font-size:0.72rem;color:var(--green);">● Open now · Closes 10 PM</div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+  <div class="cyride-bar"><div class="cyride-bar-top"><span class="cyride-label">🚌 CyRide ▾</span><span class="cyride-stop">📍 22 Frederiksen</span></div><div class="cyride-routes"><div class="route-chip" style="background:#C8102E;"><span class="rc-num">21 Cardinal</span><span class="rc-time">· 3 min</span></div></div></div>
+</div>
+
+</div><!-- /phone-screen -->
+</div><!-- /phone -->
+<div class="phone-hint">Tap ☰ for menu · Tap Dorm2Door to book · Fully interactive</div>
+</div>
+
+<script>
+// Clock
+function tick(){const n=new Date();let h=n.getHours(),m=n.getMinutes();document.getElementById('clock').textContent=(h%12||12)+':'+(m<10?'0':'')+m;}
+tick();setInterval(tick,1000);
+
+// Nav
+const navHist=[];
+function navTo(id){
+  const cur=document.querySelector('.screen.active');
+  const nxt=document.getElementById(id);
+  if(!nxt||cur===nxt)return;
+  cur.classList.remove('active');
+  nxt.classList.add('active','slide-in');
+  setTimeout(()=>nxt.classList.remove('slide-in'),350);
+  navHist.push(cur.id);
+  // update sidebar active
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+}
+function navBack(fb){
+  const cur=document.querySelector('.screen.active');
+  const prevId=navHist.pop()||fb;
+  const prev=document.getElementById(prevId);
+  if(!prev||cur===prev)return;
+  cur.classList.remove('active');
+  prev.classList.add('active','slide-back');
+  setTimeout(()=>prev.classList.remove('slide-back'),350);
+}
+
+// Sidebar
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sOverlay').classList.add('open');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sOverlay').classList.remove('open');}
+
+// Calendar
+let cm=2,cy=2026,sd=19;
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const UNA=[1,2,7,8,22,23,29,30];
+function renderC(){
+  document.getElementById('calH').textContent=MN[cm]+' '+cy;
+  const g=document.getElementById('calG');g.innerHTML='';
+  ['S','M','T','W','T','F','S'].forEach(d=>{const e=document.createElement('div');e.className='cc hdr';e.textContent=d;g.appendChild(e);});
+  const f=new Date(cy,cm,1).getDay(),days=new Date(cy,cm+1,0).getDate();
+  for(let i=0;i<f;i++){const e=document.createElement('div');e.className='cc other';g.appendChild(e);}
+  for(let d=1;d<=days;d++){
+    const e=document.createElement('div');
+    const u=UNA.includes(d),sel=d===sd&&cm===2,td=d===3&&cm===2;
+    e.className='cc'+(u?' unavail':' avail')+(sel?' sel':'')+(td&&!sel?' today':'');
+    e.textContent=d;
+    if(!u){e.onclick=()=>{sd=d;renderC();document.getElementById('calMsg').textContent=MN[cm].slice(0,3)+' '+d+' · '+(Math.floor(Math.random()*6)+2)+' spots left';}}
+    g.appendChild(e);
+  }
+}
+function calNv(d){cm+=d;if(cm>11){cm=0;cy++;}if(cm<0){cm=11;cy--;}renderC();}
+renderC();
+
+// Pickers
+function pickSvc(el){document.querySelectorAll('.svc-tile').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');}
+function pickT(el){document.querySelectorAll('.tslot').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');}
+function pickL(el){document.querySelectorAll('.lbtn').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');calcP();}
+function calcP(){
+  const l=document.querySelector('.lbtn.sel')?.textContent||'';
+  const x=l.includes('Small')?10:l.includes('Large')?35:20;
+  document.getElementById('priceOut').textContent='$'+(45+x-10)+'.00';
+}
+
+// U-Bill
+function resetU(){document.getElementById('umsg').textContent='';}
+function doVerify(){
+  const v=document.getElementById('uid').value,m=document.getElementById('umsg');
+  if(v.includes('@iastate.edu')||(v.length>=4&&!v.includes('@'))){m.textContent='✓ Net-ID verified · U-Bill enabled';m.style.color='#4CD964';}
+  else{m.textContent='✗ Enter valid ISU email (netid@iastate.edu)';m.style.color='#FF3B30';}
+}
+
+// Confirm
+function doConfirm(){
+  const ok=document.getElementById('umsg').style.color==='rgb(76, 217, 100)';
+  if(!ok){const m=document.getElementById('umsg');m.textContent='⚠️ Verify your ISU Net-ID first';m.style.color='#FF9500';return;}
+  const svc=document.querySelector('.svc-tile.sel .st-name')?.textContent||'Move-In';
+  const tm=document.querySelector('.tslot.sel .ts-t')?.textContent||'10:30 AM';
+  const pu=document.getElementById('fpickup')?.value||'Friley Hall';
+  const pr=document.getElementById('priceOut')?.textContent||'$55.00';
+  document.getElementById('cv-svc').textContent=svc;
+  document.getElementById('cv-date').textContent=MN[cm].slice(0,3)+' '+sd+', '+cy;
+  document.getElementById('cv-time').textContent=tm;
+  document.getElementById('cv-pickup').textContent=pu;
+  document.getElementById('cv-total').textContent=pr;
+  navTo('s-confirm');
+}
+
+// Filter tabs
+document.querySelectorAll('.lbtn').forEach(b=>{
+  if(b.closest('#s-mybookings')){b.onclick=()=>{b.closest('#s-mybookings').querySelectorAll('.lbtn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};}
+});
+</script>
+</div>
+</body>
+</html>
